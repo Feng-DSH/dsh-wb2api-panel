@@ -9,29 +9,37 @@
 
 仓库：[Feng-DSH/dsh-wb2api-panel](https://github.com/Feng-DSH/dsh-wb2api-panel) · 发行版 [v0.2.1](https://github.com/Feng-DSH/dsh-wb2api-panel/releases/tag/v0.2.1)
 
-**DSH CLI 在 PATH 里**（`desktop` 换成实际运行的 profile；这条 tag 归档 URL 被 pnpm 标为 gitHosted，重复安装不会再撞 `ERR_PNPM_MISSING_TARBALL_INTEGRITY`）：
+**桌面版（`desktop` profile）**——DSH 桌面端由 Electron 独占管理这个 profile，CLI 会直接拒绝（`error: profile "desktop" is managed exclusively by the Electron application`）。两种装法：
+
+1. 命令行一键安装（自动定位 DSH，用桌面版自带 pnpm 装进 `desktop` profile，缺 `dsh.profile.bundles` 时补上，装完校验版本）：
+
+   ```powershell
+   irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1?v=0.2.1 | iex
+   ```
+
+2. DSH 界面：**插件 → 添加插件**，粘贴：
+
+   ```text
+   https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1
+   ```
+
+**CLI 管理的 profile（`web` 或自建 profile）**：
 
 ```powershell
-dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1"
+dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1"
 ```
 
-**桌面版自带 CLI**（`dsh` 不在 PATH；`desktop` 换成实际 profile。默认安装位置是 `$env:LOCALAPPDATA\Programs\DeepSeek Harness`，装在自定义目录时把 `$app` 换成实际安装目录，例如本机的 `D:\Users\zhouy\AppData\Local\Programs\DeepSeek Harness`）：
+`dsh` 不在 PATH 时用桌面版自带 CLI（`$app` 换成实际安装目录，默认 `$env:LOCALAPPDATA\Programs\DeepSeek Harness`）：
 
 ```powershell
 $app = "$env:LOCALAPPDATA\Programs\DeepSeek Harness"
 $dsh = "$app\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-node $dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1"
+node $dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1"
 ```
 
-**安装脚本**（自动定位 CLI 与正在运行的 profile，装完校验版本）：
+脚本参数：`-Profile <name>`、`-DshHome <dir>`、`-Version <x.y.z>`、`-Spec <本地 tgz 或 URL>`、`-DryRun`；例如 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Profile desktop -DryRun`。
 
-```powershell
-irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1 | iex
-```
-
-脚本也支持参数：`powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Profile desktop`，加 `-DryRun` 只打印将要执行的命令；`DSH_HOME` 或 `-DshHome` 用于自定义数据目录。
-
-装完重启 DSH（新客户端 bundle 只在宿主启动时装配）。`--profile` 与 `DSH_HOME` 要和运行中的实例一致。
+装完重启 DSH（新客户端 bundle 只在宿主启动时装配）。命令行用 tag 归档 URL：pnpm 把它标为 gitHosted，重复安装不会再撞 `ERR_PNPM_MISSING_TARBALL_INTEGRITY`。
 
 ## 安装（本地发布包）
 
@@ -42,12 +50,12 @@ irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1
 | `dsh-wb2api-panel-0.2.1.tgz` | npm/pnpm 包，DSH 插件管理器和 `dsh plugin` 直接安装 |
 | `dsh-wb2api-panel-0.2.1.zip` | 同内容目录（带 `package/` 外层），解压后按本地目录安装 |
 
-- Web：**插件 → 添加插件**，选 `.tgz` 文件（或解压 zip 后的 `package` 目录）。
-- 命令行（本机 `dsh` 不在 PATH 时，直接调安装目录里的 CLI）：
+- 桌面版：**插件 → 添加插件**，选 `.tgz` 文件（或解压 zip 后的 `package` 目录）；也可以 `install.ps1 -Spec "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.1.tgz"`。
+- 命令行（CLI 管理的 profile，例如 `web`）：
 
   ```powershell
   $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-  node $dsh plugin --profile desktop add "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.1.tgz"
+  node $dsh plugin --profile web add "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.1.tgz"
   ```
 
   装完确认 profile 的 `package.json` 里 `dsh.profile.bundles` 含 `dsh-wb2api-panel`（CLI 会自动启用）。新装的客户端 bundle 只在宿主启动时装配，装完重启 DSH。
