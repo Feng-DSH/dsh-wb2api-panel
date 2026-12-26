@@ -1,6 +1,6 @@
 {
   "name": "dsh-wb2api-panel",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "把 WorkBuddy2API 网关搬进 DSH 设置：开关（启动/停止 wb2api.exe）、重启、运行状态与气泡提示，下面嵌账号池面板（宿主侧反代 7864 → 7863，去掉 X-Frame-Options，自动补管理员密钥）。",
   "type": "module",
   "main": "index.js",
@@ -36,7 +36,7 @@
   },
   "engines": {
     "node": ">=22.19",
-    "dsh": ">=0.2.1-rc.5 <0.3.0"
+    "dsh": ">=0.2.2-rc.5 <0.3.0"
   },
   "keywords": ["dsh", "dsh-plugin", "wb2api", "workbuddy", "panel", "iframe"],
   "license": "MIT"
