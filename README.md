@@ -15,10 +15,11 @@
 dsh plugin --profile desktop add "https://github.com/Feng-DSH/dsh-wb2api-panel/releases/download/v0.2.0/dsh-wb2api-panel-0.2.0.tgz"
 ```
 
-**本机 `dsh` 不在 PATH**（调用桌面版自带的 CLI，`desktop` 换成实际 profile）：
+**桌面版自带 CLI**（`dsh` 不在 PATH；`desktop` 换成实际 profile。默认安装位置是 `$env:LOCALAPPDATA\Programs\DeepSeek Harness`，装在自定义目录时把 `$app` 换成实际安装目录，例如本机的 `D:\Users\zhouy\AppData\Local\Programs\DeepSeek Harness`）：
 
 ```powershell
-$dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
+$app = "$env:LOCALAPPDATA\Programs\DeepSeek Harness"
+$dsh = "$app\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
 node $dsh plugin --profile desktop add "https://github.com/Feng-DSH/dsh-wb2api-panel/releases/download/v0.2.0/dsh-wb2api-panel-0.2.0.tgz"
 ```
 
