@@ -5,7 +5,7 @@
 
 .DESCRIPTION
   Locates the DSH CLI and the profile used by the running DSH host (or -Profile), then
-  installs the GitHub Release tarball with:
+  installs the GitHub tag archive tarball with:
       dsh plugin --profile <profile> add <release-url>
   pnpm downloads the tarball. After installation the script checks the profile manifest
   and the installed package version. Restart DSH afterwards so the host assembles the
@@ -40,7 +40,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = 'Feng-DSH/dsh-wb2api-panel'
 $package = 'dsh-wb2api-panel'
-$releaseUrl = "https://github.com/$repo/releases/download/v$Version/$package-$Version.tgz"
+$releaseUrl = "https://codeload.github.com/$repo/tar.gz/refs/tags/v$Version"
 
 function Resolve-DshHome {
   if (-not [string]::IsNullOrWhiteSpace($DshHome)) { return $DshHome }

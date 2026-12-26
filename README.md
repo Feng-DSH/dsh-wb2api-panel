@@ -9,10 +9,10 @@
 
 仓库：[Feng-DSH/dsh-wb2api-panel](https://github.com/Feng-DSH/dsh-wb2api-panel) · 发行版 [v0.2.0](https://github.com/Feng-DSH/dsh-wb2api-panel/releases/tag/v0.2.0)
 
-**DSH CLI 在 PATH 里**（`desktop` 换成实际运行的 profile）：
+**DSH CLI 在 PATH 里**（`desktop` 换成实际运行的 profile；这条 tag 归档 URL 被 pnpm 标为 gitHosted，重复安装不会再撞 `ERR_PNPM_MISSING_TARBALL_INTEGRITY`）：
 
 ```powershell
-dsh plugin --profile desktop add "https://github.com/Feng-DSH/dsh-wb2api-panel/releases/download/v0.2.0/dsh-wb2api-panel-0.2.0.tgz"
+dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.0"
 ```
 
 **桌面版自带 CLI**（`dsh` 不在 PATH；`desktop` 换成实际 profile。默认安装位置是 `$env:LOCALAPPDATA\Programs\DeepSeek Harness`，装在自定义目录时把 `$app` 换成实际安装目录，例如本机的 `D:\Users\zhouy\AppData\Local\Programs\DeepSeek Harness`）：
@@ -20,7 +20,7 @@ dsh plugin --profile desktop add "https://github.com/Feng-DSH/dsh-wb2api-panel/r
 ```powershell
 $app = "$env:LOCALAPPDATA\Programs\DeepSeek Harness"
 $dsh = "$app\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-node $dsh plugin --profile desktop add "https://github.com/Feng-DSH/dsh-wb2api-panel/releases/download/v0.2.0/dsh-wb2api-panel-0.2.0.tgz"
+node $dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.0"
 ```
 
 **安装脚本**（自动定位 CLI 与正在运行的 profile，装完校验版本）：
