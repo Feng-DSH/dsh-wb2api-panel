@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy2API panel",
+    "description": "Manage the WorkBuddy2API gateway from Settings → WorkBuddy2API: see its status, start, stop or restart wb2api.exe, and use the account pool panel inline. The host runs a local reverse proxy on 127.0.0.1:7864 that embeds the WorkBuddy2API panel (port 7863 by default, override with WB2API_PORT) and adds the api_key from its config.json when a request carries no Authorization header. While the gateway is off, model requests routed through it fail. Windows only, and a local WorkBuddy2API panel installation is required (config.json found via WB2API_CONFIG, or under D:/Agent/API/WorkBuddy2API, D:/wb2api, C:/wb2api, or ~/wb2api).",
+    "detail": "docs/DETAIL.md"
+  }
+}

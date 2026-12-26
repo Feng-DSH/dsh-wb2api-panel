@@ -1,0 +1,18 @@
+# local-only artifacts
+node_modules/
+evidence/
+dist/
+.pack-test*/
+*.tgz
+*.zip
+restart-later.ps1
+
+# local backups
+*.bak
+*.bak-*
+package.json.bak*
+pnpm-lock.yaml.bak*
+
+# OS noise
+.DS_Store
+Thumbs.db

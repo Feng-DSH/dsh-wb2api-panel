@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "WorkBuddy2API 面板",
+    "description": "在「设置 → WorkBuddy2API」里管理 WorkBuddy2API 网关：查看运行状态，一键开启、关闭或重启 wb2api.exe，并在下方内嵌账号池面板。宿主在 127.0.0.1:7864 起本机反代，把 WorkBuddy2API 面板（默认 7863，可用 WB2API_PORT 覆盖）的页面嵌进设置页；请求没带 Authorization 时自动补上 config.json 里的 api_key。网关关闭期间，走该网关的模型请求会失败。仅支持 Windows，且本机需已安装 WorkBuddy2API 面板（config.json 由 WB2API_CONFIG 指定，或位于 D:/Agent/API/WorkBuddy2API、D:/wb2api、C:/wb2api、~/wb2api 下）。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
