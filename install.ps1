@@ -19,7 +19,7 @@
   DSH data directory. Default: $env:DSH_HOME, then $HOME\.dsh.
 
 .PARAMETER Version
-  Release version to install. Default: 0.2.0.
+  Release version to install. Default: 0.2.1.
 
 .PARAMETER DryRun
   Print the resolved CLI, home, profile and command, then exit without installing.
@@ -33,7 +33,7 @@
 param(
   [string]$Profile,
   [string]$DshHome,
-  [string]$Version = '0.2.0',
+  [string]$Version = '0.2.1',
   [switch]$DryRun
 )
 
@@ -107,9 +107,7 @@ $homeDir = Resolve-DshHome
 $profileName = Resolve-DshProfile
 $cli = Resolve-DshCli
 if (-not $cli) {
-  Write-Host "dsh-wb2api-panel: DSH CLI not found." -ForegroundColor Red
-  Write-Host "Put 'dsh' on PATH, set DSH_CLI to ...\@deepseek-ai\dsh\lib\bin.js, or install DeepSeek Harness Desktop."
-  exit 1
+  throw "dsh-wb2api-panel: DSH CLI not found. Put 'dsh' on PATH, set DSH_CLI to ...\@deepseek-ai\dsh\lib\bin.js, or install DeepSeek Harness Desktop."
 }
 
 $nodeExe = $null
@@ -117,8 +115,7 @@ if ($cli.Node) {
   $nodeCmd = Get-Command 'node' -ErrorAction SilentlyContinue
   if ($nodeCmd) { $nodeExe = $nodeCmd.Source }
   if (-not $nodeExe) {
-    Write-Host "dsh-wb2api-panel: node.exe not found on PATH (needed to run the DSH CLI)." -ForegroundColor Red
-    exit 1
+    throw "dsh-wb2api-panel: node.exe not found on PATH (needed to run the DSH CLI)."
   }
 }
 
@@ -133,7 +130,7 @@ Write-Host "dsh-wb2api-panel $Version"
 Write-Host "  DSH home : $homeDir"
 Write-Host "  profile  : $profileName"
 Write-Host "  command  : $display"
-if ($DryRun) { exit 0 }
+if ($DryRun) { return }
 
 $previousHome = $env:DSH_HOME
 $env:DSH_HOME = $homeDir
@@ -148,8 +145,7 @@ try {
   $env:DSH_HOME = $previousHome
 }
 if ($code -ne 0) {
-  Write-Host "Install failed: DSH CLI exited with $code." -ForegroundColor Red
-  exit $code
+  throw "Install failed: DSH CLI exited with $code."
 }
 
 $profileDir = Join-Path $homeDir "profiles\$profileName"
@@ -174,10 +170,7 @@ if (-not (Test-Path $installedPath)) {
   if ($installedVersion -ne $Version) { $problems += "installed version is $installedVersion, expected $Version" }
 }
 if ($problems.Count -gt 0) {
-  Write-Host 'Installed, but verification reported problems:' -ForegroundColor Yellow
-  $problems | ForEach-Object { Write-Host "  - $_" }
-  exit 1
+  throw ("Installed, but verification reported problems: " + ($problems -join '; '))
 }
 Write-Host "Installed $package@$installedVersion into profile '$profileName'." -ForegroundColor Green
 Write-Host "Restart DeepSeek Harness to load the plugin's client bundle."
-exit 0

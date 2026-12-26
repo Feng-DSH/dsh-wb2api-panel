@@ -7,12 +7,12 @@
 
 ## 一键安装（GitHub 发布）
 
-仓库：[Feng-DSH/dsh-wb2api-panel](https://github.com/Feng-DSH/dsh-wb2api-panel) · 发行版 [v0.2.0](https://github.com/Feng-DSH/dsh-wb2api-panel/releases/tag/v0.2.0)
+仓库：[Feng-DSH/dsh-wb2api-panel](https://github.com/Feng-DSH/dsh-wb2api-panel) · 发行版 [v0.2.1](https://github.com/Feng-DSH/dsh-wb2api-panel/releases/tag/v0.2.1)
 
 **DSH CLI 在 PATH 里**（`desktop` 换成实际运行的 profile；这条 tag 归档 URL 被 pnpm 标为 gitHosted，重复安装不会再撞 `ERR_PNPM_MISSING_TARBALL_INTEGRITY`）：
 
 ```powershell
-dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.0"
+dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1"
 ```
 
 **桌面版自带 CLI**（`dsh` 不在 PATH；`desktop` 换成实际 profile。默认安装位置是 `$env:LOCALAPPDATA\Programs\DeepSeek Harness`，装在自定义目录时把 `$app` 换成实际安装目录，例如本机的 `D:\Users\zhouy\AppData\Local\Programs\DeepSeek Harness`）：
@@ -20,7 +20,7 @@ dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2ap
 ```powershell
 $app = "$env:LOCALAPPDATA\Programs\DeepSeek Harness"
 $dsh = "$app\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-node $dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.0"
+node $dsh plugin --profile desktop add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.1"
 ```
 
 **安装脚本**（自动定位 CLI 与正在运行的 profile，装完校验版本）：
@@ -39,15 +39,15 @@ irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1
 
 | 文件 | 用途 |
 | --- | --- |
-| `dsh-wb2api-panel-0.2.0.tgz` | npm/pnpm 包，DSH 插件管理器和 `dsh plugin` 直接安装 |
-| `dsh-wb2api-panel-0.2.0.zip` | 同内容目录（带 `package/` 外层），解压后按本地目录安装 |
+| `dsh-wb2api-panel-0.2.1.tgz` | npm/pnpm 包，DSH 插件管理器和 `dsh plugin` 直接安装 |
+| `dsh-wb2api-panel-0.2.1.zip` | 同内容目录（带 `package/` 外层），解压后按本地目录安装 |
 
 - Web：**插件 → 添加插件**，选 `.tgz` 文件（或解压 zip 后的 `package` 目录）。
 - 命令行（本机 `dsh` 不在 PATH 时，直接调安装目录里的 CLI）：
 
   ```powershell
   $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-  node $dsh plugin --profile desktop add "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.0.tgz"
+  node $dsh plugin --profile desktop add "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.1.tgz"
   ```
 
   装完确认 profile 的 `package.json` 里 `dsh.profile.bundles` 含 `dsh-wb2api-panel`（CLI 会自动启用）。新装的客户端 bundle 只在宿主启动时装配，装完重启 DSH。
