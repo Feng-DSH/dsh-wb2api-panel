@@ -1,4 +1,4 @@
-﻿#requires -Version 5.1
+#requires -Version 5.1
 <#
 .SYNOPSIS
   dsh-wb2api-panel one-click installer for DeepSeek Harness (Windows).
@@ -75,14 +75,14 @@ function Resolve-DshCli {
   if (-not [string]::IsNullOrWhiteSpace($env:DSH_APP)) {
     $candidates += (Join-Path $env:DSH_APP $relative)
   }
-  # 正在运行的桌面版（安装目录可能在别的盘，比如 %LOCALAPPDATA% 之外）
+  # Running desktop host (its install directory may be outside %LOCALAPPDATA%)
   try {
     $hosts = Get-CimInstance Win32_Process -ErrorAction Stop | Where-Object { $_.Name -like 'DeepSeek*' -and $_.ExecutablePath }
     foreach ($proc in $hosts) {
       $candidates += (Join-Path (Split-Path -Parent $proc.ExecutablePath) $relative)
     }
   } catch { }
-  # 卸载项里的安装目录
+  # Install locations recorded by the uninstall entries
   foreach ($uninstall in @(
     'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
     'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
