@@ -26,11 +26,11 @@
   DSH data directory. Default: $env:DSH_HOME, then $HOME\.dsh.
 
 .PARAMETER Version
-  Release version to install. Default: 0.2.2.
+  Release version to install. Default: 0.2.3.
 
 .PARAMETER Spec
-  Override the install spec (a local .tgz path or a URL). Default: the codeload
-  archive URL of the requested version.
+  Override the install spec: an npm package name (once published), a local .tgz
+  path, or a URL. Default: the codeload archive URL of the requested version.
 
 .PARAMETER DryRun
   Print the resolved CLI, home, profile and command, then return without installing.
@@ -44,7 +44,7 @@
 param(
   [string]$Profile,
   [string]$DshHome,
-  [string]$Version = '0.2.2',
+  [string]$Version = '0.2.3',
   [string]$Spec,
   [switch]$DryRun
 )

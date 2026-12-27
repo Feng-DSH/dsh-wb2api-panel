@@ -7,29 +7,29 @@
 
 ## 一键安装（GitHub 发布）
 
-仓库：[Feng-DSH/dsh-wb2api-panel](https://github.com/Feng-DSH/dsh-wb2api-panel) · 发行版 [v0.2.2](https://github.com/Feng-DSH/dsh-wb2api-panel/releases/tag/v0.2.2)
+仓库：[Feng-DSH/dsh-wb2api-panel](https://github.com/Feng-DSH/dsh-wb2api-panel) · 发行版 [v0.2.3](https://github.com/Feng-DSH/dsh-wb2api-panel/releases/tag/v0.2.3)
 
 **桌面版（`desktop` profile）**——DSH 桌面端由 Electron 独占管理这个 profile，CLI 会直接拒绝（`error: profile "desktop" is managed exclusively by the Electron application`）。两种装法：
 
 1. 命令行一键安装（自动定位 DSH，用桌面版自带 pnpm 装进 `desktop` profile，缺 `dsh.profile.bundles` 时补上，装完校验版本）：
 
    ```powershell
-   irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1?v=0.2.2 | iex
+   irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1?v=0.2.3 | iex
    ```
 
 2. DSH 界面：**插件 → 添加插件**，粘贴（必须是带 `.tar.gz` 后缀的归档直链）：
 
    ```text
-   https://github.com/Feng-DSH/dsh-wb2api-panel/archive/refs/tags/v0.2.2.tar.gz
+   https://github.com/Feng-DSH/dsh-wb2api-panel/archive/refs/tags/v0.2.3.tar.gz
    ```
 
-   界面这个输入框只接受 npm 包名、Git 仓库地址（`https://github.com/<owner>/<repo>` 两段路径）、以 `.tgz`/`.tar.gz` 结尾的直链或本地目录；`https://codeload.github.com/.../tar.gz/refs/tags/v0.2.2` 这种形态会被判为「无法识别这个包名或地址：a URL must point at a git repository or a tarball」。codeload 地址只用于命令行和 `install.ps1`。
+   界面这个输入框只接受 npm 包名、Git 仓库地址（`https://github.com/<owner>/<repo>` 两段路径）、以 `.tgz`/`.tar.gz` 结尾的直链或本地目录；`https://codeload.github.com/.../tar.gz/refs/tags/v0.2.3` 这种形态会被判为「无法识别这个包名或地址：a URL must point at a git repository or a tarball」。codeload 地址只用于命令行和 `install.ps1`。
    当前 profile 里已经有 `dsh-wb2api-panel`（例如 `link:` 安装）时，界面会提示「该插件已安装。如需升级，请卸载后重新安装」——先在界面卸载再添加；或者直接用上面的 `install.ps1` 一步替换。
 
 **CLI 管理的 profile（`web` 或自建 profile）**：
 
 ```powershell
-dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.2"
+dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.3"
 ```
 
 `dsh` 不在 PATH 时用桌面版自带 CLI（`$app` 换成实际安装目录，默认 `$env:LOCALAPPDATA\Programs\DeepSeek Harness`）：
@@ -37,12 +37,41 @@ dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-pa
 ```powershell
 $app = "$env:LOCALAPPDATA\Programs\DeepSeek Harness"
 $dsh = "$app\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-node $dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.2"
+node $dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2api-panel/tar.gz/refs/tags/v0.2.3"
 ```
 
 脚本参数：`-Profile <name>`、`-DshHome <dir>`、`-Version <x.y.z>`、`-Spec <本地 tgz 或 URL>`、`-DryRun`；例如 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 -Profile desktop -DryRun`。
 
 装完重启 DSH（新客户端 bundle 只在宿主启动时装配）。命令行用 codeload 的 tag 归档 URL：pnpm 把它标为 gitHosted，重复安装不会再撞 `ERR_PNPM_MISSING_TARBALL_INTEGRITY`；界面用 `archive` 的 `.tar.gz` 直链（桌面包里是 pnpm 11，重复安装同样正常）。
+
+## 按包名安装（npm 发布后）
+
+npm 包名：`dsh-wb2api-panel`（https://www.npmjs.com/package/dsh-wb2api-panel ）。发布到 npm 后，下面三种都是一步：
+
+- DSH 界面 → 插件 → 添加插件 → 输入 `dsh-wb2api-panel`。
+- CLI 管理的 profile：
+
+  ```powershell
+  dsh plugin --profile web add dsh-wb2api-panel
+  ```
+
+- 桌面版 `desktop` profile（CLI 拒绝该 profile，脚本直装）：
+
+  ```powershell
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Feng-DSH/dsh-wb2api-panel/main/install.ps1?v=0.2.3))) -Spec dsh-wb2api-panel"
+  ```
+
+`install.ps1` 的 `-Spec` 接受 npm 包名、本地 tgz 路径或 URL；装完校验版本（默认 `-Version 0.2.3`）。profile 里已有同名插件时，界面会提示「该插件已安装」，先卸载再添加；`install.ps1` 一步替换。
+
+## 发布到 npm（维护者）
+
+```powershell
+cd "D:\Agent\API\WorkBuddy2API\dsh-wb2api-panel"
+npm login
+npm publish --access public
+```
+
+发布前确认 `npm view dsh-wb2api-panel version` 为空（名字还没被占用）；发布后 `npm view dsh-wb2api-panel version` 应回显 `0.2.3`。也可以走 GitHub Actions：在仓库 Settings → Secrets 加 `NPM_TOKEN`（npmjs.com 的 Granular Access Token，Read and write），再手动运行 `.github/workflows/npm-publish.yml`。npm 包内容与 `scripts/pack.mjs` 生成的 12 个文件一致（`files` 白名单）。
 
 ## 安装（本地发布包）
 
@@ -50,20 +79,20 @@ node $dsh plugin --profile web add "https://codeload.github.com/Feng-DSH/dsh-wb2
 
 | 文件 | 用途 |
 | --- | --- |
-| `dsh-wb2api-panel-0.2.2.tgz` | npm/pnpm 包，DSH 插件管理器和 `dsh plugin` 直接安装 |
-| `dsh-wb2api-panel-0.2.2.zip` | 同内容目录（带 `package/` 外层），解压后按本地目录安装 |
+| `dsh-wb2api-panel-0.2.3.tgz` | npm/pnpm 包，DSH 插件管理器和 `dsh plugin` 直接安装 |
+| `dsh-wb2api-panel-0.2.3.zip` | 同内容目录（带 `package/` 外层），解压后按本地目录安装 |
 
-- 桌面版：**插件 → 添加插件**，选 `.tgz` 文件（或解压 zip 后的 `package` 目录）；也可以 `install.ps1 -Spec "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.2.tgz"`。
+- 桌面版：**插件 → 添加插件**，选 `.tgz` 文件（或解压 zip 后的 `package` 目录）；也可以 `install.ps1 -Spec "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.3.tgz"`。
 - 命令行（CLI 管理的 profile，例如 `web`）：
 
   ```powershell
   $dsh = "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\app\dsh\node_modules\@deepseek-ai\dsh\lib\bin.js"
-  node $dsh plugin --profile web add "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.2.tgz"
+  node $dsh plugin --profile web add "D:\Agent\API\WorkBuddy2API\dist\dsh-wb2api-panel-0.2.3.tgz"
   ```
 
   装完确认 profile 的 `package.json` 里 `dsh.profile.bundles` 含 `dsh-wb2api-panel`（CLI 会自动启用）。新装的客户端 bundle 只在宿主启动时装配，装完重启 DSH。
 
-要求：DSH `>=0.2.2-rc.5 <0.3.0`、Windows、Node `>=22.19`。本机还要有 WorkBuddy2API 面板本体（`wb2api.exe`、`start-wb2api.ps1`、`config.json`）——发布包只含 DSH 插件，不含面板可执行文件、账号数据和密钥。`config.json` 的查找位置：`WB2API_CONFIG` → `D:/Agent/API/WorkBuddy2API` → `D:/wb2api` → `C:/wb2api` → `%USERPROFILE%/wb2api`。
+要求：DSH `>=0.2.3-rc.5 <0.3.0`、Windows、Node `>=22.19`。本机还要有 WorkBuddy2API 面板本体（`wb2api.exe`、`start-wb2api.ps1`、`config.json`）——发布包只含 DSH 插件，不含面板可执行文件、账号数据和密钥。`config.json` 的查找位置：`WB2API_CONFIG` → `D:/Agent/API/WorkBuddy2API` → `D:/wb2api` → `C:/wb2api` → `%USERPROFILE%/wb2api`。
 
 ## 打包（维护者）
 

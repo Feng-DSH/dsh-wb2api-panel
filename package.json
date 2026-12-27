@@ -1,7 +1,18 @@
 {
   "name": "dsh-wb2api-panel",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "把 WorkBuddy2API 网关搬进 DSH 设置：开关（启动/停止 wb2api.exe）、重启、运行状态与气泡提示，下面嵌账号池面板（宿主侧反代 7864 → 7863，去掉 X-Frame-Options，自动补管理员密钥）。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Feng-DSH/dsh-wb2api-panel.git"
+  },
+  "homepage": "https://github.com/Feng-DSH/dsh-wb2api-panel#readme",
+  "bugs": {
+    "url": "https://github.com/Feng-DSH/dsh-wb2api-panel/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "index.js",
   "icon": "./icon.svg",

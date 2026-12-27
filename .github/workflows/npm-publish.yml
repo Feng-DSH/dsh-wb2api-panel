@@ -1,0 +1,36 @@
+name: npm-publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Git tag whose package.json version is published (e.g. v0.2.3)"
+        required: true
+        default: "v0.2.3"
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - name: Set up Node for npm
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - name: Tag and package.json version must match
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          node -e "const fs=require('fs');const v=JSON.parse(fs.readFileSync('package.json','utf8')).version;const t=process.env.TAG.replace(/^v/,'');if(v!==t){console.error('package.json',v,'does not match tag',process.env.TAG);process.exit(1)}console.log('publishing version',v)"
+      - name: Publish to npm
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public --provenance
